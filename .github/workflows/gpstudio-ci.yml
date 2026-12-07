@@ -286,7 +286,6 @@ jobs:
       GPSTUDIO_PACKAGE_REF: ${{ needs.upload-candidate.outputs.ref }}
       GPSTUDIO_SITE_BUCKET: ${{ vars.GPSTUDIO_SITE_BUCKET }}
       GPSTUDIO_CLOUDFRONT_DISTRIBUTION: ${{ vars.GPSTUDIO_CLOUDFRONT_DISTRIBUTION }}
-      GPSTUDIO_BASE_URL: ${{ vars.GPSTUDIO_BASE_URL }}
     steps:
       - name: "Check out deploy scripts"
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -305,7 +304,6 @@ jobs:
         run: |
           sh .gpstudio/deploy/site-deploy.sh "$GPSTUDIO_PACKAGE_REF"
       - name: "Smoke test DEV"
-        # Gate: GET / not 200 -> fail the deploy
         run: |
           sh .gpstudio/deploy/smoke-test.sh dev
 

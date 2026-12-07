@@ -53,4 +53,4 @@ deploy:
     name: prod
   release_bucket: ""
   smoke_command: ""
-  smoke_path: /
+  smoke_path: ""

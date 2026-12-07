@@ -20,7 +20,7 @@ flowchart LR
     job_package_scan["Zip and scan package<br/>python 3.13-slim-trixie<br/>trivy 0.77.0<br/>syft v1.57.2<br/>1 FAIL gate"]
     subgraph main_only["aws-site pushes only"]
       job_upload_candidate["Upload candidate<br/>awscli 2.43.3"]
-      job_deploy_dev["Deploy to DEV<br/>awscli 2.43.3<br/>1 FAIL gate"]
+      job_deploy_dev["Deploy to DEV<br/>awscli 2.43.3"]
       job_promote["Promote, sign and release<br/>cosign v3.1.1<br/>awscli 2.43.3"]
     end
   end
@@ -72,13 +72,10 @@ Solid arrows: job order and hand-over. Dashed arrows: credentials and trust. Blu
 | Dependencies | trivy | HIGH or above with a fix available | enforce |
 | IaC | checkov | any failed check | warn |
 | Package | trivy | vulnerabilities HIGH or above with a fix available; any embedded secret | enforce |
-| Smoke test (DEV) | smoke test | GET / not 200 | enforce |
 | Signature (INT) | cosign | package not signed with the release key | enforce |
 | SBOM attestation (INT) | cosign | no signed SPDX SBOM | enforce |
-| Smoke test (INT) | smoke test | GET / not 200 | enforce |
 | Signature (PROD) | cosign | package not signed with the release key | enforce |
 | SBOM attestation (PROD) | cosign | no signed SPDX SBOM | enforce |
-| Smoke test (PROD) | smoke test | GET / not 200 | enforce |
 
 ## Jobs and permissions
 

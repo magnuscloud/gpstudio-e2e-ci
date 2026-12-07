@@ -19,17 +19,14 @@ GP Studio generated a CI pipeline that deploys to DEV and a CD pipeline for INT 
      - `GPSTUDIO_AWS_DEPLOY_ROLE_ARN`: ARN of the DEV deploy role (see .gpstudio/aws-permissions.md).
      - `GPSTUDIO_SITE_BUCKET`: S3 bucket that serves the DEV site (it must already exist; each deploy replaces its content).
      - `GPSTUDIO_CLOUDFRONT_DISTRIBUTION`: ID of the DEV CloudFront distribution in front of it, to invalidate after each deploy; leave empty if there is none.
-     - `GPSTUDIO_BASE_URL`: Base URL of the DEV site (its CloudFront or S3 website address), e.g. https://gpstudio-e2e-ci.dev.example.com; the runner must be able to reach it.
    - `int` (INT, deployed by CD): add *Required reviewers* and turn on *Prevent self-review*. Environment variables:
      - `GPSTUDIO_AWS_DEPLOY_ROLE_ARN`: ARN of the INT deploy role (see .gpstudio/aws-permissions.md).
      - `GPSTUDIO_SITE_BUCKET`: S3 bucket that serves the INT site (it must already exist; each deploy replaces its content).
      - `GPSTUDIO_CLOUDFRONT_DISTRIBUTION`: ID of the INT CloudFront distribution in front of it, to invalidate after each deploy; leave empty if there is none.
-     - `GPSTUDIO_BASE_URL`: Base URL of the INT site (its CloudFront or S3 website address), e.g. https://gpstudio-e2e-ci.int.example.com; the runner must be able to reach it.
    - `prod` (PROD, deployed by CD): add *Required reviewers* and turn on *Prevent self-review*. Environment variables:
      - `GPSTUDIO_AWS_DEPLOY_ROLE_ARN`: ARN of the PROD deploy role (see .gpstudio/aws-permissions.md).
      - `GPSTUDIO_SITE_BUCKET`: S3 bucket that serves the PROD site (it must already exist; each deploy replaces its content).
      - `GPSTUDIO_CLOUDFRONT_DISTRIBUTION`: ID of the PROD CloudFront distribution in front of it, to invalidate after each deploy; leave empty if there is none.
-     - `GPSTUDIO_BASE_URL`: Base URL of the PROD site (its CloudFront or S3 website address), e.g. https://gpstudio-e2e-ci.example.com; the runner must be able to reach it.
    Required reviewers on private repositories depend on your GitHub plan: check yours offers them before relying on the approvals.
    **Commit the signing public key** as `.gpstudio/cosign.pub`, so CD can verify signatures without access to KMS. With credentials for the CI account (`kms:GetPublicKey` on the key):
    `docker run --rm -e AWS_REGION=us-east-1 -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN ghcr.io/sigstore/cosign/cosign:v3.1.1@sha256:6bbe0d281d955c79f85b325f0f7e651c1bcab5a4fa4ad4903d74955178a3b2eb public-key --key awskms:///alias/gpstudio-cosign > .gpstudio/cosign.pub`
@@ -42,3 +39,7 @@ GP Studio generated a CI pipeline that deploys to DEV and a CD pipeline for INT 
    `--insecure-ignore-tlog` is expected: packages are signed without a public transparency log so names stay private.
 8. **Rolling back**: run GP Studio CD by hand (Actions → GP Studio CD → Run workflow) with an earlier release package `s3://<release bucket>/gpstudio-e2e-ci/<sha256>/package.zip`. It goes through the same checks and approvals.
 9. **Keep the site bucket to the site**: each deploy syncs the build output (`public`, which must hold `index.html`) with `--delete`, so anything else in the bucket is removed. HTML goes out with `no-cache`, the rest with `public, max-age=300`; set a long max-age only when asset names carry a content hash.
+
+## Warnings
+
+- No smoke test: a deploy that starts but does not serve still promotes to the next environment. Set deploy.smoke_path.

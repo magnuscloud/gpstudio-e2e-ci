@@ -99,7 +99,6 @@ jobs:
       GPSTUDIO_PACKAGE_REF: ${{ needs.release.outputs.ref }}
       GPSTUDIO_SITE_BUCKET: ${{ vars.GPSTUDIO_SITE_BUCKET }}
       GPSTUDIO_CLOUDFRONT_DISTRIBUTION: ${{ vars.GPSTUDIO_CLOUDFRONT_DISTRIBUTION }}
-      GPSTUDIO_BASE_URL: ${{ vars.GPSTUDIO_BASE_URL }}
       GPSTUDIO_RELEASE_BUCKET: ${{ vars.GPSTUDIO_RELEASE_BUCKET }}
     steps:
       - name: "Check out deploy scripts"
@@ -155,7 +154,6 @@ jobs:
         run: |
           sh .gpstudio/deploy/site-deploy.sh "$GPSTUDIO_PACKAGE_REF"
       - name: "Smoke test INT"
-        # Gate: GET / not 200 -> fail the deploy
         run: |
           sh .gpstudio/deploy/smoke-test.sh int
 
@@ -179,7 +177,6 @@ jobs:
       GPSTUDIO_PACKAGE_REF: ${{ needs.release.outputs.ref }}
       GPSTUDIO_SITE_BUCKET: ${{ vars.GPSTUDIO_SITE_BUCKET }}
       GPSTUDIO_CLOUDFRONT_DISTRIBUTION: ${{ vars.GPSTUDIO_CLOUDFRONT_DISTRIBUTION }}
-      GPSTUDIO_BASE_URL: ${{ vars.GPSTUDIO_BASE_URL }}
       GPSTUDIO_RELEASE_BUCKET: ${{ vars.GPSTUDIO_RELEASE_BUCKET }}
     steps:
       - name: "Check out deploy scripts"
@@ -235,6 +232,5 @@ jobs:
         run: |
           sh .gpstudio/deploy/site-deploy.sh "$GPSTUDIO_PACKAGE_REF"
       - name: "Smoke test PROD"
-        # Gate: GET / not 200 -> fail the deploy
         run: |
           sh .gpstudio/deploy/smoke-test.sh prod
