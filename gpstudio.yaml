@@ -6,6 +6,7 @@ ci:
   default_branch: aws-lambda
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
+  repository_ids: 63623326/1487402266
   runner: ubuntu-24.04
 language:
   id: node
