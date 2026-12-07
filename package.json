@@ -4,6 +4,10 @@
   "private": true,
   "description": "Throwaway sample app for GP Studio end-to-end CI runs",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "build": "node build.js"
+  },
   "license": "UNLICENSED"
 }
