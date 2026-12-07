@@ -17,7 +17,7 @@ RUN npm run build --if-present && npm prune --omit=dev
 # client), for the lambda-image target. Lambda runs the function as its own
 # non-root user and serves no port.
 #checkov:skip=CKV_DOCKER_3:Lambda runs the function as its own non-root user.
-FROM public.ecr.aws/lambda/nodejs:22@sha256:b9df8b89c74840f160010070778efc6bcd6cdd5f5dea047a1d955ae6b863258b
+FROM public.ecr.aws/lambda/nodejs:22@sha256:66131e02927d07a3a9988052d78b26984462ed17dbc8e83ea9ef00134c712696
 ENV NODE_ENV=production
 COPY --from=build /app ${LAMBDA_TASK_ROOT}
 # Semgrep's missing-user rule: the same reason as the Checkov skip above.

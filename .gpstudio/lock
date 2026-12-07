@@ -10,7 +10,7 @@
     ".gpstudio/deploy/lambda-image-deploy.sh": "cd6a0b52d1c8f97f249f16cd46ab2022c604ec17dc782fdeae2b5a7e4b2a63c7",
     ".gpstudio/deploy/smoke-test.sh": "39ae0f686dfa87793313270873d60833cbbce2490561cc47a542ae9530b5afad",
     ".gpstudio/policy.yaml": "67d7b9174cda1c00ba4c651be95e059ae8fdbd054bab07de0358ccc0f1b6fa68",
-    "Dockerfile": "af4873a797b25aaa662c9b5ae160a68f79a0b8a44c6eda419dbd23ad0ec37b32"
+    "Dockerfile": "d5302a504d56723c9a2d735e60efe40bc61070c2a8920f3c984c99ce8c88b147"
   },
   "generator": "GP Studio",
   "modules": {
