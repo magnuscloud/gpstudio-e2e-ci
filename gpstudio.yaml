@@ -3,7 +3,7 @@ project:
   name: gpstudio-e2e-ci
 ci:
   system: github-actions
-  default_branch: main
+  default_branch: aws-lambda
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
   runner: ubuntu-24.04
@@ -32,12 +32,23 @@ cloud:
   kms_key_alias: alias/gpstudio-cosign
   region: us-east-1
 registry:
-  type: oci
-  host: ghcr.io
-  repository: magnuscloud/gpstudio-e2e-ci
+  type: ecr
+  repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: none
+  target: lambda
+  alias: live
+  candidate_bucket: ""
+  environments:
+  - approval: false
+    name: dev
+  - approval: true
+    name: int
+  - approval: true
+    name: prod
+  release_bucket: ""
+  smoke_command: ""
+  smoke_path: /healthz
