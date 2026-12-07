@@ -13,4 +13,160 @@
 #       - "usr/lib/example"
 #     statement: "Not reachable: feature disabled. Approved by <name>, ticket SEC-000."
 #     expired_at: 2099-01-31
-vulnerabilities: []
+vulnerabilities:
+  - id: CVE-2026-102276
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-102278
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-107364
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-112319
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-112320
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-112321
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-112322
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-112323
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119079
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119371
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119372
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119373
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119375
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119376
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119378
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-119586
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-129975
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-13149
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-137197
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-137198
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-137199
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140229
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140230
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140231
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140234
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140235
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140236
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140238
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140239
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140240
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140241
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140242
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140244
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140245
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140246
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140247
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140248
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140249
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140250
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140251
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-140252
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-14257
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-33671
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-48815
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-69152
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-69192
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-71199
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-71200
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-84243
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-9496
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-95520
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
+  - id: CVE-2026-95521
+    statement: "E2E harness: finding in AWS's current Lambda base image (public.ecr.aws/lambda/nodejs:22), not in the test app. Throwaway test only."
+    expired_at: 2026-12-14
