@@ -1,0 +1,77 @@
+# E2E HARNESS: sample's CodeQL and Snyk steps removed by e2e/patches (no GHAS, no Snyk token)
+# A typical team pipeline: licensed tools, tags instead of SHAs, static keys.
+name: Build and deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      id-token: write
+    needs: [gpstudio-code-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+      - run: npm ci && npm test
+      - name: Build image
+        run: docker build -t example.registry/orders-api:latest .
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          exit-code: "1"
+          image-ref: example.registry/orders-api:latest
+          severity: CRITICAL
+      - if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ vars.GPSTUDIO_AWS_ROLE_ARN }}
+          aws-region: eu-west-1
+      - if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
+        name: Push
+        run: docker push example.registry/orders-api:latest
+
+  deploy:
+    permissions:
+      contents: read
+      id-token: write
+    needs: [build, gpstudio-code-scan]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          role-to-assume: ${{ vars.GPSTUDIO_AWS_ROLE_ARN }}
+          aws-region: eu-west-1
+      - run: aws ecs update-service --cluster example --service orders-api --force-new-deployment
+
+  # Added by GP Studio Modernize: code security scans with pinned tools.
+  gpstudio-code-scan:
+    name: Code security scans
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Secret scan (Gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/work:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/work \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner --exit-code 1 /work
+      - name: IaC and Dockerfile scan (Checkov)
+        run: |
+          docker run --rm -v "$PWD:/work:ro" docker.io/bridgecrew/checkov:3.4.14@sha256:3f1d4443b31f76a125764803a786f1370a0fe84627d531e8890b7b5d35f73511 \
+            -d /work --framework terraform,kubernetes,dockerfile,github_actions --skip-download --compact --quiet --soft-fail
