@@ -3,7 +3,7 @@ project:
   name: gpstudio-e2e-ci
 ci:
   system: github-actions
-  default_branch: aws-lambda-image
+  default_branch: aws-ecs
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
   repository_ids: 63623326/1487402266
@@ -40,8 +40,8 @@ mirror:
   registries: {}
   required: false
 deploy:
-  target: lambda-image
-  alias: live
+  target: ecs
+  container: app
   environments:
   - approval: false
     name: dev
@@ -49,6 +49,5 @@ deploy:
     name: int
   - approval: true
     name: prod
-  handler: index.handler
   smoke_command: ""
   smoke_path: /healthz
