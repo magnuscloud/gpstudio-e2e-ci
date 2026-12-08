@@ -1,16 +1,16 @@
 # GP Studio project settings. Edit in the UI (gpstudio ui) or here; generate with: gpstudio init --dir <this folder>
 project:
-  name: gpstudio-e2e-ci
+  name: github-actions-node
 ci:
-  system: github-actions
+  system: jenkins
+  agent_label: docker
   default_branch: main
-  dependabot: true
-  repository: magnuscloud/gpstudio-e2e-ci
-  runner: ubuntu-24.04
+  jenkins_url: ""
+  renovate: true
 language:
   id: node
   entrypoint: server.js
-  node_version: 22
+  node_version: 24
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -30,14 +30,23 @@ security:
 cloud:
   provider: aws
   kms_key_alias: alias/gpstudio-cosign
-  region: us-east-1
+  region: eu-west-1
 registry:
-  type: oci
-  host: ghcr.io
-  repository: magnuscloud/gpstudio-e2e-ci
+  type: ecr
+  repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: none
+  target: ecs
+  container: ""
+  environments:
+  - approval: false
+    name: dev
+  - approval: true
+    name: int
+  - approval: true
+    name: prod
+  smoke_command: ""
+  smoke_path: /health

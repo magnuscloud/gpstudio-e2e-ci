@@ -1,0 +1,9 @@
+{
+  "name": "orders-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Throwaway sample app for GP Studio end-to-end runs of the sample pipelines",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "license": "UNLICENSED"
+}
