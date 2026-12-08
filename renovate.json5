@@ -1,0 +1,22 @@
+// Added by GP Studio Modernize. Renovate keeps dependencies, images and pinned
+// CI references current with weekly pull requests. Your CI system has no
+// built-in updater: run Renovate for this repository
+// (https://docs.renovatebot.com/getting-started/running/). Yours to edit.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended'],
+  schedule: ['before 6am on monday'],
+  prConcurrentLimit: 5,
+  packageRules: [
+    {
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'minor and patch',
+    },
+    {
+      // Images: pinned by digest, one request for all.
+      matchDatasources: ['docker'],
+      pinDigests: true,
+      groupName: 'container images',
+    },
+  ],
+}
