@@ -3,7 +3,7 @@ project:
   name: gpstudio-e2e-ci
 ci:
   system: github-actions
-  default_branch: aws-lambda
+  default_branch: azure-functions
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
   repository_ids: 63623326/1487402266
@@ -29,9 +29,10 @@ security:
   semgrep_config: p/default
   sign: true
 cloud:
-  provider: aws
-  kms_key_alias: alias/gpstudio-cosign
-  region: us-east-1
+  provider: azure
+  key_vault: gpstudioe2ekv
+  signing_key: gpstudio-cosign
+  tenant_id: 4566a51e-d939-499d-aff4-eea329ddc123
 registry:
   type: ecr
   repository: ""
@@ -40,16 +41,17 @@ mirror:
   registries: {}
   required: false
 deploy:
-  target: lambda
-  alias: live
-  candidate_bucket: ""
+  target: functions
+  candidate_container: candidate
   environments:
   - approval: false
-    name: dev
+    name: az-dev
   - approval: true
-    name: int
+    name: az-int
   - approval: true
-    name: prod
-  release_bucket: ""
+    name: az-prod
+  release_container: release
+  slot: staging
   smoke_command: ""
   smoke_path: /healthz
+  storage_account: gpstudioe2efnpkg
