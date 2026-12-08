@@ -2,11 +2,12 @@
 project:
   name: gpstudio-e2e-ci
 ci:
-  system: github-actions
+  system: azure-devops
   default_branch: main
-  dependabot: true
-  repository: magnuscloud/gpstudio-e2e-ci
-  runner: ubuntu-24.04
+  pool: ""
+  renovate: true
+  repository: magnuscloudworld/gpstudio-e2e-ci
+  vm_image: ubuntu-24.04
 language:
   id: node
   entrypoint: server.js
@@ -33,8 +34,8 @@ cloud:
   region: us-east-1
 registry:
   type: oci
-  host: ghcr.io
-  repository: magnuscloud/gpstudio-e2e-ci
+  host: registry.example.com
+  repository: e2e/gpstudio-e2e-ci
 mirror:
   login: none
   registries: {}
