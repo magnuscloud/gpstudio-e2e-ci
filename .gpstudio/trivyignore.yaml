@@ -13,4 +13,7 @@
 #       - "usr/lib/example"
 #     statement: "Not reachable: feature disabled. Approved by <name>, ticket SEC-000."
 #     expired_at: 2099-01-31
-vulnerabilities: []
+vulnerabilities:
+  - id: CVE-2026-136270
+    statement: "Debian 13 glibc fix is newer than the pinned distroless node22 base digest; refreshed in a template-set release. Approved for the e2e run only."
+    expired_at: 2026-12-31
