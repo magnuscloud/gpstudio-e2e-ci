@@ -42,7 +42,7 @@ mirror:
   required: false
 deploy:
   target: vmss
-  base_image: Canonical:ubuntu-24_04-lts:server:latest
+  base_image: /subscriptions/11751519-8037-4c39-a357-7d215e58bbd2/resourceGroups/gpstudio-e2e-vmss-rg/providers/Microsoft.Compute/galleries/gpstudioe2evmgal/images/gpstudio-e2e-base/versions/1.0.0
   candidate_container: candidate
   environments:
   - approval: false
@@ -58,4 +58,3 @@ deploy:
   smoke_path: /healthz
   storage_account: gpstudioe2evmpkg
   vm_size: Standard_B2s_v2
-  base_image: /subscriptions/11751519-8037-4c39-a357-7d215e58bbd2/resourceGroups/gpstudio-e2e-vmss-rg/providers/Microsoft.Compute/galleries/gpstudioe2evmgal/images/gpstudio-e2e-base/versions/1.0.0
