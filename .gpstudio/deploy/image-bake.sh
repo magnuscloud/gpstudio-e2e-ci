@@ -104,11 +104,15 @@ client=$(az identity show --ids "$identity" --query clientId --output tsv)
 
 # The install script after the values it needs; all were checked above, so
 # they are safe in single quotes. Run Command reports the script's output
-# but not its exit code, so the script ends with a marker.
+# but not its exit code, so the script ends with a marker. The install runs as
+# its own shell, so its exit (0 after a bake install) cannot skip the marker
+# and its set -e still holds.
 {
+  echo "cat > /run/gpstudio-install.sh << 'gpstudio_INSTALL'"
   printf "ref='%s'\nsha='%s'\nclient='%s'\nbake=1\n" "$ref" "$sha" "$client"
   cat "$here/vm-install.sh"
-  echo 'echo gpstudio-install-ok'
+  echo "gpstudio_INSTALL"
+  echo 'sh /run/gpstudio-install.sh && echo gpstudio-install-ok'
 } > "$work/install.sh"
 out=$(bakevm run-command invoke --command-id RunShellScript \
   --scripts @/azure/install.sh --query 'value[0].message' --output tsv)
