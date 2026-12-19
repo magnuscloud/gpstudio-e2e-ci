@@ -7,7 +7,7 @@
     ".gpstudio/architecture.md": "6c848d954c8299821916c2c90e303956c1482988b7b232930ccb5121156c0819",
     ".gpstudio/azure-permissions.md": "389003c046ef627d374cf43b58e5d4ca727c17588ba95f3aa3177b9e34a480d0",
     ".gpstudio/cosign-signing-config.json": "19709c4910737891613750749a90485b061a06dd6e55e44403ca792fbf222209",
-    ".gpstudio/deploy/image-bake.sh": "03f98c3392ed0813bb680ae21e24c298f2a99626b5006292b4ae5177d8f92bbb",
+    ".gpstudio/deploy/image-bake.sh": "7ee286898de3a539d33269c2f765c24a2f804c80cf4be7cf261558df94f87d7a",
     ".gpstudio/deploy/smoke-test.sh": "89357eeef5a6e0e8f82ab44a3ac227d7ee7e9cb5f0231b68d9ec7e775a0f3052",
     ".gpstudio/deploy/vm-install.sh": "d880b36d8627f2bd66f5a9db54ced7ec28a4c36730a8d233fbc20cf3f58f736c",
     ".gpstudio/deploy/vmss-deploy.sh": "9d8e7a5671bcdaf06b98c6ad0bac3d1eb24b96e11476adb13e682794754a5888",

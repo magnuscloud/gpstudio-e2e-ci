@@ -82,9 +82,20 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Baking package $sha on $base (Standard_B2s_v2) as $vm ..."
+# The image version must have the definition's security type, so the bake VM
+# gets it too (the CLI defaults to Trusted launch for marketplace images only).
+security=$(az sig image-definition show --subscription "$gallery_sub" --resource-group "$gallery_group" \
+  --gallery-name "$gallery" --gallery-image-definition "$definition" \
+  --query "features[?name=='SecurityType'].value | [0]" --output tsv)
+case "$security" in
+  TrustedLaunch*) security=TrustedLaunch ;;
+  ''|Standard) security=Standard ;;
+  *) echo "$definition has security type $security; the bake makes Standard and Trusted launch images only." >&2; exit 1 ;;
+esac
+
+echo "Baking package $sha on $base (Standard_B2s_v2, $security) as $vm ..."
 created=1
-bakevm create --image "$base" --size Standard_B2s_v2 \
+bakevm create --image "$base" --size Standard_B2s_v2 --security-type "$security" \
   --subnet "$subnet" --public-ip-address "" --nsg "" --assign-identity "$identity" \
   --admin-username bake --generate-ssh-keys --authentication-type ssh \
   --os-disk-delete-option Delete --nic-delete-option Delete \
