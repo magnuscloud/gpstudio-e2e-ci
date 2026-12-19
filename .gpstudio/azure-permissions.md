@@ -62,12 +62,14 @@ az identity federated-credential create --resource-group <RESOURCE_GROUP> \
 ### deploy-vm-dev
 
 - Virtual Machine Contributor on the VM-DEV scale set only (scope: its resource ID), to change its model
+- Join on the VM-DEV scale set's subnet and load balancer (Network Contributor on each, or a custom role with subnets/join/action and the load balancer's backendAddressPools/join/action and probes/join/action): Azure re-checks them on every model change
 - Reader on the gallery image definition (in GPSTUDIO_GALLERY_IMAGE), so the scale set may use its versions
 
 
 ### deploy-vm-int
 
 - Virtual Machine Contributor on the VM-INT scale set only (scope: its resource ID), to change its model
+- Join on the VM-INT scale set's subnet and load balancer (Network Contributor on each, or a custom role with subnets/join/action and the load balancer's backendAddressPools/join/action and probes/join/action): Azure re-checks them on every model change
 - Reader on the gallery image definition (in GPSTUDIO_GALLERY_IMAGE), so the scale set may use its versions
 - Storage Blob Data Reader on the container release of gpstudioe2evmpkg only (release, to verify the signatures)
 
@@ -75,6 +77,7 @@ az identity federated-credential create --resource-group <RESOURCE_GROUP> \
 ### deploy-vm-prod
 
 - Virtual Machine Contributor on the VM-PROD scale set only (scope: its resource ID), to change its model
+- Join on the VM-PROD scale set's subnet and load balancer (Network Contributor on each, or a custom role with subnets/join/action and the load balancer's backendAddressPools/join/action and probes/join/action): Azure re-checks them on every model change
 - Reader on the gallery image definition (in GPSTUDIO_GALLERY_IMAGE), so the scale set may use its versions
 - Storage Blob Data Reader on the container release of gpstudioe2evmpkg only (release, to verify the signatures)
 
@@ -143,7 +146,11 @@ Each environment's scale set exists already, made by your IaC, with:
 
 Each deploy sets the scale set's image reference to the image version and
 waits for the rolling upgrade to complete. Give each deploy identity
-**Virtual Machine Contributor** on its one scale set (scope: its resource ID)
-and **Reader** on the gallery image definition. Scale sets in another
+**Virtual Machine Contributor** on its one scale set (scope: its resource ID),
+join rights on that scale set's subnet and load balancer (Network Contributor
+on each, or a custom role with `subnets/join/action`,
+`loadBalancers/backendAddressPools/join/action` and
+`loadBalancers/probes/join/action`: Azure re-checks every linked network
+resource when the model changes) and **Reader** on the gallery image definition. Scale sets in another
 subscription need the gallery shared with it. Tell the IaC to ignore the
 scale set's image reference, or its next run rolls the release back.
