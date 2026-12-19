@@ -84,9 +84,14 @@ trap cleanup EXIT
 
 # The image version must have the definition's security type, so the bake VM
 # gets it too (the CLI defaults to Trusted launch for marketplace images only).
-security=$(az sig image-definition show --subscription "$gallery_sub" --resource-group "$gallery_group" \
-  --gallery-name "$gallery" --gallery-image-definition "$definition" \
-  --query "features[?name=='SecurityType'].value | [0]" --output tsv)
+# The definition's region goes to the version too: without it the CLI reads the
+# gallery's resource group, which this identity need not see.
+defn() {
+  az sig image-definition show --subscription "$gallery_sub" --resource-group "$gallery_group" \
+    --gallery-name "$gallery" --gallery-image-definition "$definition" "$@"
+}
+location=$(defn --query location --output tsv)
+security=$(defn --query "features[?name=='SecurityType'].value | [0]" --output tsv)
 case "$security" in
   TrustedLaunch*) security=TrustedLaunch ;;
   ''|Standard) security=Standard ;;
@@ -144,7 +149,7 @@ vm_id=$(bakevm show --query id --output tsv)
 # Image versions are numbered by time: 1.<yyyymmdd>.<hhmmss> (UTC).
 version="1.$(date -u +%Y%m%d).$((1$(date -u +%H%M%S) - 1000000))"
 echo "Imaging $vm into $definition version $version (up to an hour) ..."
-image=$(versions create --gallery-image-version "$version" --virtual-machine "$vm_id" \
+image=$(versions create --gallery-image-version "$version" --virtual-machine "$vm_id" --location "$location" \
   --tags "$tag_sha=$sha" "gpstudio-commit=$commit" --query id --output tsv)
 printf '%s\n' "$image" > image-id.txt
 echo "Baked package $sha into $image."
