@@ -3,7 +3,7 @@ project:
   name: gpstudio-e2e-ci
 ci:
   system: github-actions
-  default_branch: azure-app-service
+  default_branch: azure-vmss
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
   repository_ids: 63623326/1487402266
@@ -30,26 +30,32 @@ security:
   sign: true
 cloud:
   provider: azure
-  key_vault: gpstudioe2easkv
+  key_vault: gpstudioe2evmkv
   signing_key: gpstudio-cosign
   tenant_id: 4566a51e-d939-499d-aff4-eea329ddc123
 registry:
-  name: gpstudioe2eas
-  type: acr
+  type: ecr
   repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: app-service
+  target: vmss
+  base_image: Canonical:ubuntu-24_04-lts:server:latest
+  candidate_container: candidate
   environments:
   - approval: false
-    name: as-dev
+    name: vm-dev
   - approval: true
-    name: as-int
+    name: vm-int
   - approval: true
-    name: as-prod
-  slot: staging
+    name: vm-prod
+  install_dir: ""
+  release_container: release
+  service: ""
   smoke_command: ""
   smoke_path: /healthz
+  storage_account: gpstudioe2evmpkg
+  vm_size: Standard_B2s_v2
+  base_image: /subscriptions/11751519-8037-4c39-a357-7d215e58bbd2/resourceGroups/gpstudio-e2e-vmss-rg/providers/Microsoft.Compute/galleries/gpstudioe2evmgal/images/gpstudio-e2e-base/versions/1.0.0
