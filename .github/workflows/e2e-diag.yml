@@ -1,0 +1,20 @@
+# E2E HARNESS (temporary): which reads does ci-push have for the bake subnet?
+name: E2E diag
+on: workflow_dispatch
+permissions: { id-token: write }
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    env:
+      SUBNET: ${{ vars.GPSTUDIO_BAKE_SUBNET }}
+    steps:
+      - run: |
+          tok=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r .value)
+          az login --service-principal -u ${{ vars.GPSTUDIO_AZURE_CI_CLIENT_ID }} -t 4566a51e-d939-499d-aff4-eea329ddc123 --federated-token "$tok" --allow-no-subscriptions -o none
+          az account show --query id -o tsv
+          t() { echo "== $*"; "$@" -o tsv --query "${Q:-id}" 2>&1 | tail -2; }
+          Q=registrationState t az provider show -n Microsoft.Network
+          t az resource show --ids "$SUBNET"
+          t az resource show --ids "$SUBNET" --api-version 2024-05-01
+          t az network vnet subnet show --ids "$SUBNET"
+          t az network vnet show --ids "${SUBNET%/subnets/*}"
