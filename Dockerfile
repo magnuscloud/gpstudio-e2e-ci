@@ -6,7 +6,7 @@
 #checkov:skip=CKV_DOCKER_2:Health checks are done by the orchestrator.
 # Multi-stage build: dev dependencies and build tools stay in the build stage.
 # Base images are pinned by digest (see tools.yaml).
-FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
+FROM docker.io/library/node:25-bookworm-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
