@@ -9,9 +9,10 @@ ci:
   repository_ids: 63623326/1487402266
   runner: ubuntu-24.04
 language:
-  id: node
-  entrypoint: server.js
-  node_version: 22
+  id: python-uv
+  python_version: "3.13"
+  start: app.py
+  uv_version: 0.13.13
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -37,10 +38,10 @@ cloud:
   workload_provider: github
 registry:
   type: artifact-registry
-  image: gpstudio-e2e-ci
+  image: ""
   location: us-central1
-  project: gp-studio-e2e-60564
-  repository: gpstudio-e2e-ci
+  project: ""
+  repository: ""
 mirror:
   login: none
   registries: {}
@@ -54,6 +55,6 @@ deploy:
   - approval: true
     name: gcp-int
   function_signature: http
-  function_target: ""
+  function_target: quote_price
   smoke_command: ""
   smoke_path: /health
