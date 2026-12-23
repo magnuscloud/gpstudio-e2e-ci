@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build --if-present && npm prune --omit=dev
 
 # Distroless: no shell or package manager, runs as non-root (uid 65532).
-FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:df9874dc88ade797f8d64afe03815591fc71eb3d8d4a86bf2bda04275b21dab1
+FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app /app
