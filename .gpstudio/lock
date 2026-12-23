@@ -1,15 +1,15 @@
 {
   "config_sha256": "419fbac0d2b6746569bffa4ebb10e26b67ab4815af4fb5b48709d4e33bdc176c",
   "files": {
-    ".gpstudio/NEXT_STEPS.md": "927124d2948e5bf5c7355b2b39d79aca69986bc266e3ecb36d5c80a3552ae69c",
-    ".gpstudio/architecture.md": "2934d74dedecd05d47e779acadbfa925c9ddb7e5c41df930ced10c2e52e34592",
-    ".gpstudio/aws-permissions.md": "191f514ff042d64d3f5c5eee94366792ee64cdf2904cff422be984411c13b8ca",
+    ".gpstudio/NEXT_STEPS.md": "05db433ffebd2da5600642377bdcc892232603ce55c80320457def72c990480c",
+    ".gpstudio/architecture.md": "475d63aa13e4af0024d64ba5147f46bbea04dcc4acceb88b298531b12a9e1af5",
+    ".gpstudio/aws-permissions.md": "709cd476b57609ebbeb7d2c46ad75baf4e8ccb766af4578be0b4278be7754573",
     ".gpstudio/cosign-signing-config.json": "19709c4910737891613750749a90485b061a06dd6e55e44403ca792fbf222209",
-    ".gpstudio/deploy/ecs-deploy.sh": "0a5f2bc8119d7cc05ada955dc2193f05fe6f40157af41300fa43bbb77eff739e",
-    ".gpstudio/deploy/smoke-test.sh": "4a9d90cf236e930d9b62bc3ef07daeb74a218ffc1f6775b1bd7dc641c329d0d3",
-    ".gpstudio/policy.yaml": "e5b30ac0b19272f144fa7aecf36cabe3e9d6921a22db95b739b43078412ceed1",
-    ".jenkins/gpstudio.Jenkinsfile": "470d98aa6826111ae93c45eb91e84e4e9b3d1f96bfacd36ad25a504657346376",
-    "Dockerfile": "5218d765314733176df017e30a355d5dd496f39cdcae733ec0e34a74ad33cbd9"
+    ".gpstudio/deploy/ecs-deploy.sh": "f31451870b44b6b3f0f92dc143b8bb7c05698f09fd3c603cee96da867725afcd",
+    ".gpstudio/deploy/smoke-test.sh": "d770b906e114dd3ca88fe9710985a7d9296a3bd880c59d0459593f720ef48c8e",
+    ".gpstudio/policy.yaml": "fccbfb0a1314e9e58846592306721a8c698dd65831db32989be3af5633841e92",
+    ".jenkins/gpstudio.Jenkinsfile": "7353476176d6b4f7d32d46e62800c574790c0859a5ce49b4ae239b98dd6ce290",
+    "Dockerfile": "0f298dab4f7280a6700f01848855e97352fb95282cf518febd7657b232ab4c58"
   },
   "generator": "GP Studio",
   "modules": {
@@ -19,5 +19,5 @@
     "language": "node@0.4.1",
     "registry": "ecr@0.2.0"
   },
-  "template_set": "0.41.10"
+  "template_set": "0.41.15"
 }
