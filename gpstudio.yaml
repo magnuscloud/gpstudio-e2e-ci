@@ -1,16 +1,16 @@
 # GP Studio project settings. Edit in the UI (gpstudio ui) or here; generate with: gpstudio init --dir <this folder>
 project:
-  name: gpstudio-e2e-ci
+  name: jenkins-java
 ci:
   system: github-actions
   default_branch: main
   dependabot: true
-  repository: magnuscloud/gpstudio-e2e-ci
+  repository_ids: ""
   runner: ubuntu-24.04
 language:
-  id: node
-  entrypoint: server.js
-  node_version: 22
+  id: java-maven
+  jar_path: target/app.jar
+  java_version: 21
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -32,12 +32,25 @@ cloud:
   kms_key_alias: alias/gpstudio-cosign
   region: us-east-1
 registry:
-  type: oci
-  host: ghcr.io
-  repository: magnuscloud/gpstudio-e2e-ci
+  type: ecr
+  repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: none
+  target: kubernetes
+  environments:
+  - approval: false
+    name: staging
+  - approval: true
+    name: production
+  gitops: argocd
+  image_name: ""
+  lock_branches: true
+  manifests_dir: deploy/k8s
+  namespace: ""
+  port: 8080
+  smoke_command: ""
+  smoke_path: /health
+  sync_status: true
