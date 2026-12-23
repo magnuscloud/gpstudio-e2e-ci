@@ -6,11 +6,12 @@ ci:
   default_branch: main
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
+  repository_ids: ""
   runner: ubuntu-24.04
 language:
-  id: node
-  entrypoint: server.js
-  node_version: 22
+  id: java-maven
+  jar_path: target/app.jar
+  java_version: 21
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -28,16 +29,33 @@ security:
   semgrep_config: p/default
   sign: true
 cloud:
-  provider: aws
-  kms_key_alias: alias/gpstudio-cosign
-  region: us-east-1
+  provider: gcp
+  kms_key: projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign/cryptoKeyVersions/1
+  project_id: gp-studio-e2e-60564
+  project_number: "239247481131"
+  workload_pool: ci-pipelines
+  workload_provider: github
 registry:
-  type: oci
-  host: ghcr.io
-  repository: magnuscloud/gpstudio-e2e-ci
+  type: artifact-registry
+  image: ""
+  location: us-central1
+  project: ""
+  repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: none
+  target: cloud-run
+  container: ""
+  environments:
+  - approval: false
+    name: run-dev
+  - approval: true
+    name: run-int
+  - approval: true
+    name: run-prod
+  function_signature: http
+  function_target: ""
+  smoke_command: ""
+  smoke_path: /health
