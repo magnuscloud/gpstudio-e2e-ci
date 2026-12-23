@@ -4,10 +4,6 @@
 
 pipeline {
   agent { docker { image 'maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320' } }
-  environment {
-    AWS_ROLE_ARN = "${env.GPSTUDIO_AWS_ROLE_ARN}" // set globally or per folder: no account ID in the repository
-    AWS_WEB_IDENTITY_TOKEN_FILE = credentials('gpstudio-aws-id-token') // OpenID Connect Provider plugin, id token as file
-  }
   options {
     disableConcurrentBuilds() // one build, and so one deploy, at a time per branch
   }
@@ -26,6 +22,10 @@ pipeline {
     }
     stage('Deploy to staging') {
       when { branch 'main' }
+      environment {
+        AWS_ROLE_ARN = "${env.GPSTUDIO_AWS_ROLE_ARN}" // set globally or per folder: no account ID in the repository
+        AWS_WEB_IDENTITY_TOKEN_FILE = credentials('gpstudio-aws-id-token') // OpenID Connect Provider plugin, id token as file
+      }
       steps {
         withCredentials([file(credentialsId: 'staging-kubeconfig', variable: 'KUBECONFIG')]) {
           sh 'kubectl apply -f k8s/'
@@ -33,6 +33,10 @@ pipeline {
       }
     }
     stage('Deploy to production') {
+      environment {
+        AWS_ROLE_ARN = "${env.GPSTUDIO_AWS_ROLE_ARN}" // set globally or per folder: no account ID in the repository
+        AWS_WEB_IDENTITY_TOKEN_FILE = credentials('gpstudio-aws-id-token') // OpenID Connect Provider plugin, id token as file
+      }
       when { branch 'main' }
       steps {
         input message: 'Ship it?'
