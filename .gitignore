@@ -1,3 +1,2 @@
-node_modules/
-image.tar
-sbom.spdx.json
+.venv/
+__pycache__/

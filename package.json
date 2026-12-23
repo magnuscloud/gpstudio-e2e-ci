@@ -1,9 +1,0 @@
-{
-  "name": "gpstudio-e2e-ci",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Throwaway sample app for GP Studio end-to-end CI runs",
-  "main": "server.js",
-  "scripts": { "start": "node server.js", "test": "node test.js" },
-  "license": "UNLICENSED"
-}
