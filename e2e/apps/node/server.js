@@ -7,7 +7,7 @@ function handler(req, res) {
     return res.end('ok');
   }
   res.writeHead(200, { 'content-type': 'application/json' });
-  res.end(JSON.stringify({ app: 'gpstudio-e2e-ci', commit: process.env.GIT_COMMIT || 'dev' }));
+  res.end(JSON.stringify({ app: 'orders-api', commit: process.env.GIT_COMMIT || 'dev' }));
 }
 
 if (require.main === module) {
