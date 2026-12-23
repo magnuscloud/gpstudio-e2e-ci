@@ -6,7 +6,7 @@
 #checkov:skip=CKV_DOCKER_2:Health checks are done by the orchestrator.
 # Multi-stage build: tools stay in the build stage, the runtime image has
 # only the JRE and the app. Base images are pinned by digest (see tools.yaml).
-FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 AS build
+FROM docker.io/library/maven:3.10.2-eclipse-temurin-27@sha256:f290c21ed5f807f94c4d9cb4bfd7d73fa2be3b3905ee508130352935eea0e23f AS build
 WORKDIR /src
 COPY pom.xml .
 RUN mvn -B -ntp dependency:go-offline
