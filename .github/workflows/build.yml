@@ -1,10 +1,9 @@
-# E2E HARNESS: sample's CodeQL and Snyk steps removed by e2e/patches (no GHAS, no Snyk token)
+# E2E HARNESS: runs on this branch's push, with a local registry instead of AWS; sample's CodeQL and Snyk steps removed by e2e/patches (no GHAS, no Snyk token)
 # A typical team pipeline: licensed tools, tags instead of SHAs, static keys.
 name: Build and deploy
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [e2e-modernize-github-actions-node-push]
 
 permissions:
   contents: read
@@ -23,16 +22,16 @@ jobs:
           node-version: 20
       - run: npm ci && npm test
       - name: Build image
-        run: docker build -t example.registry/orders-api:latest .
+        run: docker build -t localhost:5000/orders-api:latest .
       - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
         with:
           exit-code: "1"
-          image-ref: example.registry/orders-api:latest
+          image-ref: localhost:5000/orders-api:latest
           severity: CRITICAL
       - name: Save the image for build-publish
         if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
         run: |
-          docker save -o "$RUNNER_TEMP/gpstudio-image.tar" example.registry/orders-api:latest
+          docker save -o "$RUNNER_TEMP/gpstudio-image.tar" localhost:5000/orders-api:latest
       - name: Hand over the image
         if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -63,12 +62,10 @@ jobs:
       - name: Load the image
         run: |
           docker load -i "$RUNNER_TEMP/gpstudio-image.tar"
-      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
-        with:
-          role-to-assume: ${{ vars.GPSTUDIO_AWS_ROLE_ARN }}
-          aws-region: eu-west-1
+      - name: HARNESS local registry instead of the AWS login
+        run: docker run -d -p 5000:5000 registry:2 && sleep 3
       - name: Push
-        run: docker push example.registry/orders-api:latest
+        run: docker push localhost:5000/orders-api:latest
 
   deploy:
     permissions:
