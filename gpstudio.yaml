@@ -9,9 +9,10 @@ ci:
   repository_ids: ""
   runner: ubuntu-24.04
 language:
-  id: java-maven
-  jar_path: target/app.jar
-  java_version: 21
+  id: python-uv
+  python_version: "3.13"
+  start: app.py
+  uv_version: 0.13.13
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -50,12 +51,12 @@ deploy:
   container: ""
   environments:
   - approval: false
-    name: run-dev
+    name: gfn-dev
   - approval: true
-    name: run-int
+    name: gfn-int
   - approval: true
-    name: run-prod
+    name: gfn-prod
   function_signature: http
-  function_target: ""
+  function_target: quote_price
   smoke_command: ""
   smoke_path: /health
