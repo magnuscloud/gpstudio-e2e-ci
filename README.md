@@ -1,1 +1,1 @@
-# gpstudio-e2e-ci: function test
+# gpstudio-e2e-ci

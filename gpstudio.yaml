@@ -9,10 +9,9 @@ ci:
   repository_ids: 63623326/1487402266
   runner: ubuntu-24.04
 language:
-  id: python-uv
-  python_version: "3.13"
-  start: app.py
-  uv_version: 0.13.13
+  id: java-maven
+  jar_path: target/app.jar
+  java_version: 21
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -37,24 +36,24 @@ cloud:
   workload_pool: ci-pipelines
   workload_provider: github
 registry:
-  type: artifact-registry
-  image: ""
-  location: us-central1
-  project: ""
+  type: ecr
   repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: cloud-run
-  container: ""
+  target: mig
+  base_image: projects/gp-studio-e2e-60564/global/images/family/gpstudio-e2e-base
+  candidate_bucket: gp-studio-e2e-60564-candidate
   environments:
   - approval: false
-    name: gcp-dev
+    name: mig-dev
   - approval: false
-    name: gcp-int
-  function_signature: http
-  function_target: quote_price
+    name: mig-int
+  install_dir: ""
+  machine_type: e2-standard-2
+  release_bucket: gp-studio-e2e-60564-release
+  service: ""
   smoke_command: ""
   smoke_path: /health
