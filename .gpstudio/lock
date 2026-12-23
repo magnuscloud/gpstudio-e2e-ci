@@ -11,7 +11,7 @@
     ".gpstudio/gcp-permissions.md": "43b7b9021071f99a1209cdf400d829b3f1993c5ff7ae04f357e7cf84e71575a1",
     ".gpstudio/kubernetes-setup.md": "bd4960ef208ff3df4bfdd5932f85d743d7134e37cd5d914dc83709591dc2b4ef",
     ".gpstudio/policy.yaml": "3ddafc93371f17284bcfe493db15baf64b2786cb5af87b480ea7dfac2a5bf28c",
-    "Dockerfile": "9bef964ca48d45136f1e23b24012995ccd25a7398d484560ad73fbccfb282f06"
+    "Dockerfile": "fcd885a90aecde7c41627b0fd9331023174809158f77e39a235a622b62604b08"
   },
   "generator": "GP Studio",
   "modules": {
