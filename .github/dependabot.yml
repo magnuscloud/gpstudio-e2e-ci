@@ -19,7 +19,7 @@ updates:
     schedule:
       interval: weekly
   # Application dependencies. Minor and patch updates come as one PR.
-  - package-ecosystem: npm
+  - package-ecosystem: maven
     directory: /
     schedule:
       interval: weekly
