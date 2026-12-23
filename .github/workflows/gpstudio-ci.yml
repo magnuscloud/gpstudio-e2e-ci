@@ -3,10 +3,10 @@
 # `gpstudio upgrade` shows what changes between template versions.
 #
 # GP Studio CI for gpstudio-e2e-ci: build -> scan -> build image -> scan image
-#   -> push candidate -> deploy to DEV and smoke test -> promote, sign, release.
+#   -> push candidate -> deploy to GCP-DEV and smoke test -> promote, sign, release.
 # Every pull request runs the build and all security gates. Only pushes to
 # main push, deploy and release. A successful run starts GP Studio CD
-# (.github/workflows/gpstudio-cd.yml), which deploys the release to INT.
+# (.github/workflows/gpstudio-cd.yml), which deploys the release to GCP-INT.
 
 name: GP Studio CI
 
@@ -221,18 +221,18 @@ jobs:
           echo "Candidate $(cat candidate-ref.txt)"
           echo "ref=$(cat candidate-ref.txt)" >> "$GITHUB_OUTPUT"
 
-  # Deploy the image by digest to DEV and smoke test it
-  deploy-dev:
-    name: "Deploy to DEV"
+  # Deploy the image by digest to GCP-DEV and smoke test it
+  deploy-gcp-dev:
+    name: "Deploy to GCP-DEV"
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: [ push-candidate ]
     if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', 'main')
     # GitHub environment: its variables, required reviewers and branch rules
     # apply, and the OIDC token names it, so only this environment's role trusts it.
-    environment: dev
+    environment: gcp-dev
     concurrency:
-      group: deploy-dev
+      group: deploy-gcp-dev
       cancel-in-progress: false # never stop a deploy half way
     permissions:
       contents: read
@@ -246,7 +246,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false # do not leave the token in .git/config
-      - name: "Log in to Google Cloud as the DEV deploy service account (OIDC, no stored keys)"
+      - name: "Log in to Google Cloud as the GCP-DEV deploy service account (OIDC, no stored keys)"
         env:
           SERVICE_ACCOUNT: ${{ vars.GPSTUDIO_GCP_SERVICE_ACCOUNT }}
         run: |
@@ -254,7 +254,7 @@ jobs:
           # A GitHub OIDC token for Workload Identity Federation, kept in a file only
           # this job's tools read, and a credential configuration that exchanges it for
           # the service account's short-lived token. The service account trusts
-          # jobs in this repository's dev environment only
+          # jobs in this repository's gcp-dev environment only
           # (see .gpstudio/gcp-permissions.md). No key is stored anywhere.
           printf '%s\n' "$SERVICE_ACCOUNT" | grep -Eqx '[a-z][a-z0-9-]{4,28}[a-z0-9]@[a-z][a-z0-9-]{4,28}[a-z0-9]\.iam\.gserviceaccount\.com' \
             || { echo "Set the variable GPSTUDIO_GCP_SERVICE_ACCOUNT to a service account email (see .gpstudio/gcp-permissions.md)." >&2; exit 1; }
@@ -270,17 +270,17 @@ jobs:
       - name: "Deploy to Google Cloud Run (new revision, image by digest, then traffic)"
         run: |
           sh .gpstudio/deploy/cloudrun-deploy.sh "$GPSTUDIO_IMAGE_REF"
-      - name: "Smoke test DEV"
+      - name: "Smoke test GCP-DEV"
         # Gate: GET /health not 200 -> fail the deploy
         run: |
-          sh .gpstudio/deploy/smoke-test.sh dev
+          sh .gpstudio/deploy/smoke-test.sh gcp-dev
 
   # Copy the tested digest to the release repository, sign it, attest the SBOM
   promote:
     name: "Promote, sign and release"
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    needs: [ push-candidate, deploy-dev ]
+    needs: [ push-candidate, deploy-gcp-dev ]
     if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', 'main')
     permissions:
       contents: read

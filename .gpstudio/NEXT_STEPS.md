@@ -5,7 +5,7 @@ Change gpstudio.yaml and re-run `gpstudio init` instead of editing by hand;
 -->
 # Next steps for gpstudio-e2e-ci
 
-GP Studio generated a CI pipeline that deploys to DEV and a CD pipeline for INT. Nothing has been created in your cloud account yet.
+GP Studio generated a CI pipeline that deploys to GCP-DEV and a CD pipeline for GCP-INT. Nothing has been created in your cloud account yet.
 
 1. **Review the generated files**, especially the workflows, the deploy scripts in `.gpstudio/deploy/` and `.gpstudio/gcp-permissions.md`.
 2. **Make sure the Google Cloud resources exist.** GP Studio creates nothing in Google Cloud: the IaC that owns your projects provides the workload identity pool `ci-pipelines` with the provider `github` for GitHub Actions, the Artifact Registry repositories `gpstudio-e2e-ci-candidate` and `gpstudio-e2e-ci` in `us-central1-docker.pkg.dev/gp-studio-e2e-60564`, the Cloud Run services (each with its own runtime service account), the Cloud KMS key `projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign/cryptoKeyVersions/1`, and a service account per role that one subject may impersonate. `.gpstudio/gcp-permissions.md` lists the exact subjects and IAM roles.
@@ -15,14 +15,14 @@ GP Studio generated a CI pipeline that deploys to DEV and a CD pipeline for INT.
    - `GPSTUDIO_GCP_CI_SERVICE_ACCOUNT`: Email of the CI service account (see .gpstudio/gcp-permissions.md). Not a secret.
    No repository secrets or access keys are needed.
    **Create the GitHub environments** (Settings → Environments), each with *Deployment branches* limited to `main`:
-   - `dev` (DEV, deployed by CI). Environment variables:
-     - `GPSTUDIO_GCP_SERVICE_ACCOUNT`: Email of the DEV deploy service account (see .gpstudio/gcp-permissions.md).
-     - `GPSTUDIO_CLOUD_RUN_SERVICE`: Resource name of the DEV Cloud Run service (it must already exist), projects/<project>/locations/<region>/services/<name>.
-     - `GPSTUDIO_BASE_URL`: Base URL of the DEV service (its run.app URL or custom domain), e.g. https://gpstudio-e2e-ci.dev.example.com; the runner must be able to reach it.
-   - `int` (INT, deployed by CD). Environment variables:
-     - `GPSTUDIO_GCP_SERVICE_ACCOUNT`: Email of the INT deploy service account (see .gpstudio/gcp-permissions.md).
-     - `GPSTUDIO_CLOUD_RUN_SERVICE`: Resource name of the INT Cloud Run service (it must already exist), projects/<project>/locations/<region>/services/<name>.
-     - `GPSTUDIO_BASE_URL`: Base URL of the INT service (its run.app URL or custom domain), e.g. https://gpstudio-e2e-ci.example.com; the runner must be able to reach it.
+   - `gcp-dev` (GCP-DEV, deployed by CI). Environment variables:
+     - `GPSTUDIO_GCP_SERVICE_ACCOUNT`: Email of the GCP-DEV deploy service account (see .gpstudio/gcp-permissions.md).
+     - `GPSTUDIO_CLOUD_RUN_SERVICE`: Resource name of the GCP-DEV Cloud Run service (it must already exist), projects/<project>/locations/<region>/services/<name>.
+     - `GPSTUDIO_BASE_URL`: Base URL of the GCP-DEV service (its run.app URL or custom domain), e.g. https://gpstudio-e2e-ci.gcp-dev.example.com; the runner must be able to reach it.
+   - `gcp-int` (GCP-INT, deployed by CD). Environment variables:
+     - `GPSTUDIO_GCP_SERVICE_ACCOUNT`: Email of the GCP-INT deploy service account (see .gpstudio/gcp-permissions.md).
+     - `GPSTUDIO_CLOUD_RUN_SERVICE`: Resource name of the GCP-INT Cloud Run service (it must already exist), projects/<project>/locations/<region>/services/<name>.
+     - `GPSTUDIO_BASE_URL`: Base URL of the GCP-INT service (its run.app URL or custom domain), e.g. https://gpstudio-e2e-ci.example.com; the runner must be able to reach it.
    Required reviewers on private repositories depend on your GitHub plan: check yours offers them before relying on the approvals.
    **Commit the signing public key** as `.gpstudio/cosign.pub`, so CD can verify signatures without access to Cloud KMS. Signed in as someone who may read the public key (Cloud KMS CryptoKey Public Key Viewer on it):
    `gcloud kms keys versions get-public-key 1 --key cosign --keyring gpstudio --location us-central1 --project gp-studio-e2e-60564 --output-file .gpstudio/cosign.pub`
@@ -30,7 +30,7 @@ GP Studio generated a CI pipeline that deploys to DEV and a CD pipeline for INT.
 4. **Protect `main`**: require pull requests and the `Build and test`, `Code security scans` and `Build and scan image` checks.
 5. **Keep pins current**: the generated `.github/dependabot.yml` opens weekly update PRs for GitHub Actions and Docker, so pinned versions and base-image digests stay current.
 6. **Exceptions**: if a finding must be accepted, add it to `.gpstudio/trivyignore.yaml` with a reason and expiry date.
-7. **Verifying signatures**: CD does this before every INT deploy. By hand:
+7. **Verifying signatures**: CD does this before every GCP-INT deploy. By hand:
    `cosign verify --key .gpstudio/cosign.pub --insecure-ignore-tlog=true <image>@<digest>`
    `--insecure-ignore-tlog` is expected: images are signed without a public transparency log so names stay private.
 8. **Rolling back**: run GP Studio CD by hand (Actions → GP Studio CD → Run workflow) with an earlier release image `<registry>/gpstudio-e2e-ci/gpstudio-e2e-ci@sha256:<digest>`. It goes through the same checks and approvals.

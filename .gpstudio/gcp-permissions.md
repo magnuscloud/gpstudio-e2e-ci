@@ -20,10 +20,10 @@ service account key exists anywhere.
 |---|---|---|
 | Workload identity pool `ci-pipelines`, provider `github` | trusting tokens from GitHub Actions | the IDs, written into the workflow |
 | Service account for CI (`ci-push`) | push to Artifact Registry, sign with Cloud KMS | repository variable `GPSTUDIO_GCP_CI_SERVICE_ACCOUNT` (email) |
-| Artifact Registry repositories `gpstudio-e2e-ci-candidate` and `gpstudio-e2e-ci` (Docker, in `us-central1-docker.pkg.dev/gp-studio-e2e-60564`) | candidates, deployed to DEV; released images, deployed to INT | the names, written into the workflow |
+| Artifact Registry repositories `gpstudio-e2e-ci-candidate` and `gpstudio-e2e-ci` (Docker, in `us-central1-docker.pkg.dev/gp-studio-e2e-60564`) | candidates, deployed to GCP-DEV; released images, deployed to GCP-INT | the names, written into the workflow |
 | Cloud KMS key version `projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign/cryptoKeyVersions/1` | Cosign signatures | the name, written into the workflow |
-| DEV: existing Cloud Run service; service account `deploy-dev` (deploys) | deploys to DEV (CI) | variables of the GitHub environment `dev` |
-| INT: existing Cloud Run service; service account `deploy-int` (deploys) | deploys to INT (CD) | variables of the GitHub environment `int` |
+| GCP-DEV: existing Cloud Run service; service account `deploy-gcp-dev` (deploys) | deploys to GCP-DEV (CI) | variables of the GitHub environment `gcp-dev` |
+| GCP-INT: existing Cloud Run service; service account `deploy-gcp-int` (deploys) | deploys to GCP-INT (CD) | variables of the GitHub environment `gcp-int` |
 
 ## Workload identity pool and provider
 
@@ -53,8 +53,8 @@ The subjects name the repository by owner and repository ID (`ci.repository_ids`
 | Service account | Subject | Used by |
 |---|---|---|
 | `ci-push` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:ref:refs/heads/main` | push-candidate, promote |
-| `deploy-dev` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:dev` | deploy-dev |
-| `deploy-int` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:int` | deploy-int |
+| `deploy-gcp-dev` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:gcp-dev` | deploy-gcp-dev |
+| `deploy-gcp-int` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:gcp-int` | deploy-gcp-int |
 
 ```sh
 gcloud iam service-accounts add-iam-policy-binding <ACCOUNT_EMAIL> \
@@ -70,16 +70,16 @@ gcloud iam service-accounts add-iam-policy-binding <ACCOUNT_EMAIL> \
 - Cloud KMS CryptoKey Signer and Public Key Viewer (roles/cloudkms.signer, roles/cloudkms.publicKeyViewer) on the key projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign only
 
 
-### deploy-dev
+### deploy-gcp-dev
 
-- Cloud Run Developer (roles/run.developer) on the DEV service only, to deploy revisions and move traffic
+- Cloud Run Developer (roles/run.developer) on the GCP-DEV service only, to deploy revisions and move traffic
 - Service Account User (roles/iam.serviceAccountUser) on that service's runtime service account only, which new revisions run as
 - no role on the registry for deploying: the Cloud Run service agent pulls from gpstudio-e2e-ci-candidate (see below)
 
 
-### deploy-int
+### deploy-gcp-int
 
-- Cloud Run Developer (roles/run.developer) on the INT service only, to deploy revisions and move traffic
+- Cloud Run Developer (roles/run.developer) on the GCP-INT service only, to deploy revisions and move traffic
 - Service Account User (roles/iam.serviceAccountUser) on that service's runtime service account only, which new revisions run as
 - no role on the registry for deploying: the Cloud Run service agent pulls from gpstudio-e2e-ci (see below)
 - Artifact Registry Reader (roles/artifactregistry.reader) on the registry repository gpstudio-e2e-ci only, to verify the signature
@@ -125,4 +125,4 @@ image and the traffic split, or its next run rolls the release back.
 (`service-<PROJECT_NUMBER>@serverless-robot-prod.iam.gserviceaccount.com`) pulls the
 image. In the registry's own project it may already read it; for services in
 other projects, give each project's service agent Artifact Registry Reader on
-the repository it runs (DEV: `gpstudio-e2e-ci-candidate`; INT: `gpstudio-e2e-ci`).
+the repository it runs (GCP-DEV: `gpstudio-e2e-ci-candidate`; GCP-INT: `gpstudio-e2e-ci`).

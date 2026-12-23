@@ -50,9 +50,9 @@ deploy:
   container: ""
   environments:
   - approval: false
-    name: dev
+    name: gcp-dev
   - approval: false
-    name: int
+    name: gcp-int
   function_signature: http
   function_target: ""
   smoke_command: ""

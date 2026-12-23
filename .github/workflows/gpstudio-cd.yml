@@ -2,12 +2,12 @@
 # Change gpstudio.yaml and re-run `gpstudio init` instead of editing by hand;
 # `gpstudio upgrade` shows what changes between template versions.
 #
-# GP Studio CD for gpstudio-e2e-ci: release -> INT, deploying the image CI released.
+# GP Studio CD for gpstudio-e2e-ci: release -> GCP-INT, deploying the image CI released.
 # Starts after a successful GP Studio CI run on a push to main, or by hand
 # with a release image (for example to roll back). Each deploy job verifies the
 # signature against .gpstudio/cosign.pub, waits for the environment's
 # required reviewers, and uses that environment's own service account. CI never holds
-# INT access, and this workflow never builds anything.
+# GCP-INT access, and this workflow never builds anything.
 
 name: GP Studio CD
 
@@ -78,17 +78,17 @@ jobs:
           echo "Release $ref"
           echo "ref=$(cat release-ref.txt)" >> "$GITHUB_OUTPUT"
 
-  # Deploy the image by digest to INT and smoke test it
-  deploy-int:
-    name: "Deploy to INT"
+  # Deploy the image by digest to GCP-INT and smoke test it
+  deploy-gcp-int:
+    name: "Deploy to GCP-INT"
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: [ release ]
     # GitHub environment: its variables, required reviewers and branch rules
     # apply, and the OIDC token names it, so only this environment's role trusts it.
-    environment: int
+    environment: gcp-int
     concurrency:
-      group: deploy-int
+      group: deploy-gcp-int
       cancel-in-progress: false # never stop a deploy half way
     permissions:
       contents: read
@@ -102,7 +102,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false # do not leave the token in .git/config
-      - name: "Log in to Google Cloud as the INT deploy service account (OIDC, no stored keys)"
+      - name: "Log in to Google Cloud as the GCP-INT deploy service account (OIDC, no stored keys)"
         env:
           SERVICE_ACCOUNT: ${{ vars.GPSTUDIO_GCP_SERVICE_ACCOUNT }}
         run: |
@@ -110,7 +110,7 @@ jobs:
           # A GitHub OIDC token for Workload Identity Federation, kept in a file only
           # this job's tools read, and a credential configuration that exchanges it for
           # the service account's short-lived token. The service account trusts
-          # jobs in this repository's int environment only
+          # jobs in this repository's gcp-int environment only
           # (see .gpstudio/gcp-permissions.md). No key is stored anywhere.
           printf '%s\n' "$SERVICE_ACCOUNT" | grep -Eqx '[a-z][a-z0-9-]{4,28}[a-z0-9]@[a-z][a-z0-9-]{4,28}[a-z0-9]\.iam\.gserviceaccount\.com' \
             || { echo "Set the variable GPSTUDIO_GCP_SERVICE_ACCOUNT to a service account email (see .gpstudio/gcp-permissions.md)." >&2; exit 1; }
@@ -159,7 +159,7 @@ jobs:
       - name: "Deploy to Google Cloud Run (new revision, image by digest, then traffic)"
         run: |
           sh .gpstudio/deploy/cloudrun-deploy.sh "$GPSTUDIO_IMAGE_REF"
-      - name: "Smoke test INT"
+      - name: "Smoke test GCP-INT"
         # Gate: GET /health not 200 -> fail the deploy
         run: |
-          sh .gpstudio/deploy/smoke-test.sh int
+          sh .gpstudio/deploy/smoke-test.sh gcp-int

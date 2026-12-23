@@ -7,7 +7,7 @@ Change gpstudio.yaml and re-run `gpstudio init` instead of editing by hand;
 
 GitHub Actions · Node.js (npm) · Google Cloud. Pull requests run every job up to the image scan; only pushes to `main` publish and sign.
 
-GP Studio, which generated this pipeline, needs no cloud access. The diagram shows what the pipeline uses when it runs: only "Push candidate", "Deploy to DEV" and "Promote, sign and release" use Google Cloud, through OIDC with no stored keys, and only on pushes to `main`.
+GP Studio, which generated this pipeline, needs no cloud access. The diagram shows what the pipeline uses when it runs: only "Push candidate", "Deploy to GCP-DEV" and "Promote, sign and release" use Google Cloud, through OIDC with no stored keys, and only on pushes to `main`.
 
 ```mermaid
 flowchart LR
@@ -19,30 +19,30 @@ flowchart LR
     job_image["Build and scan image<br/>trivy 0.77.0<br/>syft v1.57.2<br/>1 FAIL gate"]
     subgraph main_only["main pushes only"]
       job_push_candidate["Push candidate<br/>gcloud 594.0.1-slim"]
-      job_deploy_dev["Deploy to DEV<br/>gcloud 594.0.1-slim<br/>1 FAIL gate"]
+      job_deploy_gcp_dev["Deploy to GCP-DEV<br/>gcloud 594.0.1-slim<br/>1 FAIL gate"]
       job_promote["Promote, sign and release<br/>gcloud 594.0.1-slim<br/>crane v0.22.1<br/>cosign v3.1.1"]
     end
   end
   subgraph cloud["Google Cloud account"]
     role_ci_push["Google Cloud service account: ci-push<br/>trust: OIDC: magnuscloud/gpstudio-e2e-ci, branch main only<br/>no stored keys"]
-    role_deploy_dev["Google Cloud service account (DEV): deploy-dev<br/>trust: OIDC: magnuscloud/gpstudio-e2e-ci, GitHub environment dev only<br/>no stored keys"]
+    role_deploy_gcp_dev["Google Cloud service account (GCP-DEV): deploy-gcp-dev<br/>trust: OIDC: magnuscloud/gpstudio-e2e-ci, GitHub environment gcp-dev only<br/>no stored keys"]
   end
   registry[("Google Artifact Registry<br/>us-central1-docker.pkg.dev/gp-studio-e2e-60564<br/>gpstudio-e2e-ci/gpstudio-e2e-ci")]
-  cd["CD: INT<br/>verifies the signature, then deploys by digest<br/>approval and own role per environment (deploy-int)"]
+  cd["CD: GCP-INT<br/>verifies the signature, then deploys by digest<br/>approval and own role per environment (deploy-gcp-int)"]
 
   source --> job_build
   source --> job_code_scan
   job_build --> job_image
   job_code_scan --> job_image
   job_image --> job_push_candidate
-  job_push_candidate --> job_deploy_dev
+  job_push_candidate --> job_deploy_gcp_dev
   job_push_candidate --> job_promote
-  job_deploy_dev --> job_promote
+  job_deploy_gcp_dev --> job_promote
   job_push_candidate -- "push by digest" --> registry
   job_promote -- "copy digest, sign" --> registry
   job_push_candidate -. "OIDC, main only" .-> role_ci_push
   job_promote -. "OIDC, main only" .-> role_ci_push
-  job_deploy_dev -. "OIDC, environment dev only" .-> role_deploy_dev
+  job_deploy_gcp_dev -. "OIDC, environment gcp-dev only" .-> role_deploy_gcp_dev
   registry -- "release by digest" --> cd
 
   classDef default fill:#ffffff,stroke:#c3cad4,color:#1d2430
@@ -52,7 +52,7 @@ flowchart LR
   style runner fill:#f8fafc,stroke:#cfd6df,color:#5d6675
   style main_only fill:#fffaf0,stroke:#f1c27d,stroke-dasharray:6 4,color:#8a5300
   style cloud fill:#f3f7ff,stroke:#9db8f2,color:#1d4ed8
-  class job_push_candidate,job_deploy_dev,job_promote,role_ci_push,role_deploy_dev cloudUse
+  class job_push_candidate,job_deploy_gcp_dev,job_promote,role_ci_push,role_deploy_gcp_dev cloudUse
   class registry store
   class cd cloudUse
 ```
@@ -68,10 +68,10 @@ Solid arrows: job order and hand-over. Dashed arrows: credentials and trust. Blu
 | Dependencies | trivy | HIGH or above with a fix available | enforce |
 | IaC | checkov | any failed check | warn |
 | Image | trivy | vulnerabilities HIGH or above with a fix available; any embedded secret | enforce |
-| Smoke test (DEV) | smoke test | GET /health not 200 | enforce |
-| Signature (INT) | cosign | image not signed with the release key | enforce |
-| SBOM attestation (INT) | cosign | no signed SPDX SBOM | enforce |
-| Smoke test (INT) | smoke test | GET /health not 200 | enforce |
+| Smoke test (GCP-DEV) | smoke test | GET /health not 200 | enforce |
+| Signature (GCP-INT) | cosign | image not signed with the release key | enforce |
+| SBOM attestation (GCP-INT) | cosign | no signed SPDX SBOM | enforce |
+| Smoke test (GCP-INT) | smoke test | GET /health not 200 | enforce |
 
 ## Jobs and permissions
 
@@ -81,12 +81,12 @@ Solid arrows: job order and hand-over. Dashed arrows: credentials and trust. Blu
 | Code security scans | every PR and push | contents:read | none |
 | Build and scan image | every PR and push | contents:read | none |
 | Push candidate | `main` pushes | id-token:write | ci-push |
-| Deploy to DEV | `main` pushes | contents:read, id-token:write | deploy-dev |
+| Deploy to GCP-DEV | `main` pushes | contents:read, id-token:write | deploy-gcp-dev |
 | Promote, sign and release | `main` pushes | contents:read, id-token:write | ci-push |
 
 ## Outputs
 
-- **Candidate image**: gpstudio-e2e-ci-candidate/gpstudio-e2e-ci in Google Artifact Registry (us-central1-docker.pkg.dev/gp-studio-e2e-60564), deployed to DEV by digest; not signed
-- **Release image**: gpstudio-e2e-ci/gpstudio-e2e-ci in Google Artifact Registry (us-central1-docker.pkg.dev/gp-studio-e2e-60564): the same digest, copied after DEV passed; deployed to INT by CD
+- **Candidate image**: gpstudio-e2e-ci-candidate/gpstudio-e2e-ci in Google Artifact Registry (us-central1-docker.pkg.dev/gp-studio-e2e-60564), deployed to GCP-DEV by digest; not signed
+- **Release image**: gpstudio-e2e-ci/gpstudio-e2e-ci in Google Artifact Registry (us-central1-docker.pkg.dev/gp-studio-e2e-60564): the same digest, copied after GCP-DEV passed; deployed to GCP-INT by CD
 - **SBOM**: SPDX JSON; build artifact, and attached to the image as a signed attestation
 - **Signature**: Cosign, key in Cloud KMS key projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign/cryptoKeyVersions/1, no public transparency log
