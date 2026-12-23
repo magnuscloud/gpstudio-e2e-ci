@@ -48,14 +48,13 @@ Each service account lets exactly one subject impersonate it: grant
 **Workload Identity User** (`roles/iam.workloadIdentityUser`) on the account to
 `principal://iam.googleapis.com/projects/239247481131/locations/global/workloadIdentityPools/ci-pipelines/subject/<SUBJECT>`.
 
-GitHub repositories created since July 2026 get immutable subjects (`repo:<owner>@<owner_id>/<name>@<repo_id>:...`), which the subjects below do not match.
-Check with `gh api repos/<owner>/<name>/actions/oidc/customization/sub`: if `use_immutable_subject` is true, set `ci.repository_ids` to `<owner_id>/<repo_id>` (from `sub_claim_prefix`) and generate again.
+The subjects name the repository by owner and repository ID (`ci.repository_ids`), as its tokens use GitHub's immutable subjects.
 
 | Service account | Subject | Used by |
 |---|---|---|
-| `ci-push` | `repo:magnuscloud/gpstudio-e2e-ci:ref:refs/heads/main` | push-candidate, promote |
-| `deploy-dev` | `repo:magnuscloud/gpstudio-e2e-ci:environment:dev` | deploy-dev |
-| `deploy-int` | `repo:magnuscloud/gpstudio-e2e-ci:environment:int` | deploy-int |
+| `ci-push` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:ref:refs/heads/main` | push-candidate, promote |
+| `deploy-dev` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:dev` | deploy-dev |
+| `deploy-int` | `repo:magnuscloud@63623326/gpstudio-e2e-ci@1487402266:environment:int` | deploy-int |
 
 ```sh
 gcloud iam service-accounts add-iam-policy-binding <ACCOUNT_EMAIL> \
