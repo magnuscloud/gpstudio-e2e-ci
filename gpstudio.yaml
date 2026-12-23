@@ -6,12 +6,11 @@ ci:
   default_branch: main
   dependabot: true
   repository: magnuscloud/gpstudio-e2e-ci
-  repository_ids: 63623326/1487402266
   runner: ubuntu-24.04
 language:
-  id: go
-  go_version: "1.27"
-  main_package: ./cmd/fares
+  id: node
+  entrypoint: server.js
+  node_version: 22
 container:
   dockerfile: Dockerfile
   generate_dockerfile: true
@@ -29,35 +28,16 @@ security:
   semgrep_config: p/default
   sign: true
 cloud:
-  provider: gcp
-  kms_key: projects/gp-studio-e2e-60564/locations/us-central1/keyRings/gpstudio/cryptoKeys/cosign/cryptoKeyVersions/1
-  project_id: gp-studio-e2e-60564
-  project_number: "239247481131"
-  workload_pool: ci-pipelines
-  workload_provider: github
+  provider: aws
+  kms_key_alias: alias/gpstudio-cosign
+  region: us-east-1
 registry:
-  type: artifact-registry
-  image: ""
-  location: us-central1
-  project: ""
-  repository: ""
+  type: oci
+  host: ghcr.io
+  repository: magnuscloud/gpstudio-e2e-ci
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: kubernetes
-  environments:
-  - approval: false
-    name: gke-dev
-  - approval: true
-    name: gke-int
-  gitops: argocd
-  image_name: ""
-  lock_branches: true
-  manifests_dir: deploy/k8s
-  namespace: ""
-  port: 8080
-  smoke_command: ""
-  smoke_path: /health
-  sync_status: true
+  target: none
