@@ -1,25 +1,21 @@
 {
-  "config_sha256": "60a33702137710b6857f3e77684982a4b6aa9a7ef3cea3002c47558fb4d80433",
+  "config_sha256": "48f41a35caf92caeb4899ed8dd5f35961edffda7bf42b525cb28980f524b397b",
   "files": {
-    ".github/workflows/gpstudio-cd.yml": "679a6ea4dd33bcd244caa6dd191bbb60491d3b856f3e81967c4709cecdca622a",
-    ".github/workflows/gpstudio-ci.yml": "982d327733b6bf994d8718c25d066b6ada295f2387761b940e9dfc6ab9a86e84",
-    ".gpstudio/NEXT_STEPS.md": "6bbd131042ffd8dcefd0ae41427080f0f709f9710dae8fa83a729a18dbf0206c",
-    ".gpstudio/architecture.md": "2322555b9e56e6b85d3e6f5d52019138433bb48fb86c122a1796ae5ae2a8c64e",
+    ".github/workflows/gpstudio-ci.yml": "fe9194a3cb633df1665a06d1f36ea04846d40d8678bfbebf45eeaa86e38256af",
+    ".gpstudio/NEXT_STEPS.md": "49a51d4e87e37e73daf166040d5869c09099eb6592f6161a1305ff603197f673",
+    ".gpstudio/architecture.md": "58eedac0ae8e1c6ae84c4d9faa9891fb2150eaab773d864a5167d48204183a6c",
+    ".gpstudio/aws-permissions.md": "88e0a92e51ad31bf6c99b417f3ced08b25a6b9e65e3e8ba5e187f50f80eae6e4",
     ".gpstudio/cosign-signing-config.json": "19709c4910737891613750749a90485b061a06dd6e55e44403ca792fbf222209",
-    ".gpstudio/deploy/gitops-deploy.sh": "ad0d56ac6b0655f2d2760369204ecc92ee6df15f800a612c5667124ad148bafb",
-    ".gpstudio/deploy/smoke-test.sh": "5c3bfab21782d4a883eb30b132e1fd8fb7d29854038d4d3d2aeed9eb7b3d0249",
-    ".gpstudio/gcp-permissions.md": "43b7b9021071f99a1209cdf400d829b3f1993c5ff7ae04f357e7cf84e71575a1",
-    ".gpstudio/kubernetes-setup.md": "bd4960ef208ff3df4bfdd5932f85d743d7134e37cd5d914dc83709591dc2b4ef",
-    ".gpstudio/policy.yaml": "3ddafc93371f17284bcfe493db15baf64b2786cb5af87b480ea7dfac2a5bf28c",
-    "Dockerfile": "fcd885a90aecde7c41627b0fd9331023174809158f77e39a235a622b62604b08"
+    ".gpstudio/policy.yaml": "124227a757066eb3cd9577d69c8281cf2f75b71463440abcc8248b97c6c511ec",
+    "Dockerfile": "925113b66e02d983c76ba43366be93e7b53a51906b5795ea7ed607a666096f40"
   },
   "generator": "GP Studio",
   "modules": {
-    "ci": "github-actions@0.16.0",
-    "cloud": "gcp@0.1.2",
-    "deploy": "kubernetes@0.8.1",
-    "language": "go@0.3.1",
-    "registry": "artifact-registry@0.1.0"
+    "ci": "github-actions@0.15.0",
+    "cloud": "aws@0.12.0",
+    "deploy": "none@0.1.0",
+    "language": "node@0.4.0",
+    "registry": "oci@0.1.0"
   },
-  "template_set": "0.41.13"
+  "template_set": "0.40.1"
 }
