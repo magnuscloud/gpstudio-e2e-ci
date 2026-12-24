@@ -13,13 +13,8 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
-  # Base images in Dockerfile, pinned by digest.
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
   # Application dependencies. Minor and patch updates come as one PR.
-  - package-ecosystem: uv
+  - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
