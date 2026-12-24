@@ -36,30 +36,26 @@ cloud:
   workload_pool: ci-pipelines
   workload_provider: github
 registry:
-  type: artifact-registry
-  image: ""
-  location: us-central1
-  project: ""
+  type: ecr
   repository: ""
 mirror:
   login: none
   registries: {}
   required: false
 deploy:
-  target: kubernetes
+  target: mig
+  base_image: projects/gp-studio-e2e-60564/global/images/family/gpstudio-e2e-base
+  candidate_bucket: gp-studio-e2e-60564-candidate
   environments:
   - approval: false
-    name: gke-dev
+    name: mig-dev
   - approval: true
-    name: gke-int
+    name: mig-int
   - approval: true
-    name: gke-prod
-  gitops: argocd
-  image_name: ""
-  lock_branches: false
-  manifests_dir: deploy/k8s
-  namespace: ""
-  port: 8080
+    name: mig-prod
+  install_dir: ""
+  machine_type: e2-standard-2
+  release_bucket: gp-studio-e2e-60564-release
+  service: ""
   smoke_command: ""
   smoke_path: /health
-  sync_status: false
