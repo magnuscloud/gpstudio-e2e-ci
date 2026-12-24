@@ -40,11 +40,11 @@ jobs:
       contents: read
     steps:
       - name: "Check out code"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Set up Go 1.27"
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
           cache-dependency-path: "go.sum"
@@ -63,7 +63,7 @@ jobs:
       contents: read
     steps:
       - name: "Check out code (full history for secret scanning)"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
           fetch-depth: 0
@@ -114,11 +114,11 @@ jobs:
       contents: read
     steps:
       - name: "Check out code"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Set up Go 1.27"
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.27"
           cache-dependency-path: "go.sum"
@@ -130,7 +130,7 @@ jobs:
           # A tar keeps the execute permissions, which build artifacts lose.
           tar -chf package-files.tar package
       - name: "Hand package files to the scan"
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-files
           path: |
@@ -148,11 +148,11 @@ jobs:
       contents: read
     steps:
       - name: "Check out code"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Get package files"
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: package-files
       - name: "Zip package (reproducible)"
@@ -201,7 +201,7 @@ jobs:
           docker run --rm -v "$PWD:/work:ro" docker.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a \
             scan dir:/work/package --output spdx-json --quiet > sbom.spdx.json
       - name: "Keep SBOM as build artifact"
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: |
@@ -210,7 +210,7 @@ jobs:
           retention-days: 30
       - name: "Hand scanned package to publish"
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', 'main')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scanned-package
           path: |
@@ -235,7 +235,7 @@ jobs:
       GPSTUDIO_BUCKET: "gp-studio-e2e-60564-candidate"
     steps:
       - name: "Get scanned package"
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: scanned-package
       - name: "Log in to Google Cloud (OIDC, Workload Identity Federation, no stored keys)"
@@ -292,7 +292,7 @@ jobs:
       GPSTUDIO_IMAGE_FAMILY: ${{ vars.GPSTUDIO_IMAGE_FAMILY }}
     steps:
       - name: "Check out bake scripts"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Log in to Google Cloud (OIDC, Workload Identity Federation, no stored keys)"
@@ -345,7 +345,7 @@ jobs:
       GPSTUDIO_BASE_URL: ${{ vars.GPSTUDIO_BASE_URL }}
     steps:
       - name: "Check out deploy scripts"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Log in to Google Cloud as the MIG-DEV deploy service account (OIDC, no stored keys)"
@@ -393,11 +393,11 @@ jobs:
       GPSTUDIO_IMAGE_ID: ${{ needs.bake.outputs.image }}
     steps:
       - name: "Check out signing config"
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # do not leave the token in .git/config
       - name: "Get scanned package"
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: scanned-package
       - name: "Log in to Google Cloud (OIDC, Workload Identity Federation, no stored keys)"
@@ -484,7 +484,7 @@ jobs:
             gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.1-slim@sha256:934bb306bc5a5e103baaf1f95d39d2ccc7e8bf0c778f6450ad7574783203df3b -c 'for f in image.json image.json.sig.json; do gcloud storage cp "$f" "gs://$GPSTUDIO_BUCKET/$KEY/$f" --custom-metadata "commit=$GPSTUDIO_COMMIT" --quiet || exit 1; done'
       - name: "Hand the release to CD"
         if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', 'main')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-ref
           path: |
